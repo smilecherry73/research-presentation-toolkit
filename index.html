@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Research Presentation · Peer Review & Reflection Toolkit</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f0f3f6;
+      font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      color: #1e2b3c;
+      padding: 2rem 1.5rem;
+    }
+    .container {
+      max-width: 1350px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      padding: 2.5rem 2rem;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+      color: #1e3b4a;
+      border-bottom: 4px solid #4a6fa5;
+      padding-bottom: 0.75rem;
+    }
+    h1 span {
+      background: #4a6fa5;
+      color: white;
+      font-size: 1rem;
+      padding: 0.3rem 1.2rem;
+      border-radius: 2rem;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: #2d404e;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-style: italic;
+    }
+    .toolbar {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    button,
+    .btn {
+      background: #ffffff;
+      border: 1px solid #b6c4d4;
+      padding: 0.6rem 1.3rem;
+      border-radius: 2.5rem;
+      font-weight: 500;
+      color: #1e3b4a;
+      cursor: pointer;
+      background: #f3f6f9;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    button:hover,
+    .btn:hover {
+      background: #e4ecf2;
+      border-color: #4a6fa5;
+      box-shadow: 0 4px 10px rgba(74, 111, 165, 0.1);
+    }
+    .btn-primary {
+      background: #4a6fa5;
+      border-color: #4a6fa5;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #3a5a8a;
+    }
+    .btn-export {
+      background: #5a8a6a;
+      border-color: #5a8a6a;
+      color: white;
+    }
+    .btn-export:hover {
+      background: #4a7a5a;
+    }
+    .btn-record {
+      background: #8a6a4a;
+      border-color: #8a6a4a;
+      color: white;
+    }
+    .btn-record:hover {
+      background: #6a5a3a;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.8rem 0 1.5rem;
+      border-bottom: 2px solid #d0dce4;
+      padding-bottom: 0.5rem;
+    }
+    .tab {
+      background: transparent;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      font-weight: 600;
+      color: #3a5363;
+      border-radius: 2rem 2rem 0 0;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .tab.active {
+      background: #ffffff;
+      color: #1e3b4a;
+      border-bottom: 3px solid #4a6fa5;
+      font-weight: 700;
+    }
+    .panel {
+      display: none;
+      animation: fade 0.25s ease;
+    }
+    .panel.active {
+      display: block;
+    }
+    @keyframes fade {
+      from {
+        opacity: 0.5;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    .rubric-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      margin: 1.2rem 0;
+      font-size: 0.9rem;
+      border: 1px solid #d6e0e8;
+    }
+    .rubric-table th {
+      background: #2a3f5f;
+      color: white;
+      font-weight: 600;
+      padding: 0.9rem 0.8rem;
+      text-align: left;
+    }
+    .rubric-table td,
+    .rubric-table th {
+      padding: 0.8rem;
+      border-bottom: 1px solid #dee6ed;
+      vertical-align: top;
+    }
+    .rubric-table tr:last-child td {
+      border-bottom: none;
+    }
+    .dimension {
+      font-weight: 700;
+      color: #1a3643;
+      background: #f4f8fb;
+    }
+    .score-input-group {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+      padding: 1rem;
+      background: #f9fbfd;
+      border-radius: 1rem;
+      border: 1px solid #dde5ef;
+    }
+    .score-input-group label {
+      font-weight: 600;
+      color: #1e3b4a;
+    }
+    .score-input-group select,
+    .score-input-group input {
+      padding: 0.5rem 0.8rem;
+      border: 1px solid #cbd7e3;
+      border-radius: 0.5rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: white;
+    }
+    .badge {
+      background: #e2eaf2;
+      color: #1e3b4a;
+      padding: 0.2rem 0.7rem;
+      border-radius: 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .card {
+      background: #f9fbfd;
+      border: 1px solid #d3dfe9;
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      color: #1e404e;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .question-list {
+      list-style: none;
+    }
+    .question-list li {
+      margin-bottom: 0.65rem;
+      font-size: 0.9rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+    }
+    .question-list li input[type="checkbox"] {
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+      accent-color: #4a6fa5;
+      width: 16px;
+      height: 16px;
+    }
+    .q-label {
+      font-weight: 600;
+      color: #4a6fa5;
+      min-width: 28px;
+    }
+    .reflection-box {
+      background: #f6f9fc;
+      border-left: 6px solid #4a6fa5;
+      padding: 1.2rem;
+      border-radius: 0.8rem;
+      margin: 1.2rem 0;
+    }
+    .teacher-reflection {
+      background: #faf7f4;
+      border-left-color: #8a6a4a;
+    }
+    textarea {
+      width: 100%;
+      border: 1px solid #cbd7e3;
+      border-radius: 0.8rem;
+      padding: 0.9rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #ffffff;
+      margin-top: 0.5rem;
+      resize: vertical;
+    }
+    hr {
+      margin: 2rem 0 1rem;
+      border: 0.5px solid #d4dfe8;
+    }
+    .footer-note {
+      font-size: 0.8rem;
+      color: #4a5c69;
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    .records-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.8rem;
+    }
+    .records-table th {
+      background: #2a3f5f;
+      color: white;
+      padding: 0.6rem 0.4rem;
+    }
+    .records-table td {
+      padding: 0.4rem;
+      border-bottom: 1px solid #dee6ed;
+      text-align: center;
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .records-table tr:nth-child(even) td {
+      background: #f9fbfd;
+    }
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #4a6fa5;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 0.8rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      animation: slideIn 0.3s ease;
+      display: none;
+    }
+    @keyframes slideIn {
+      from {
+        transform: translateX(100px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    .feedback-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .feedback-checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+    }
+    .feedback-checklist input[type="checkbox"] {
+      accent-color: #4a6fa5;
+      margin-top: 0.2rem;
+    }
+    @media (max-width: 650px) {
+      body {
+        padding: 1rem 0.8rem;
+      }
+      .container {
+        padding: 1.8rem 1rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="notification" id="notification"></div>
+
+  <div class="container" id="main-content">
+    <h1>
+      🎓 Research Presentation Peer Review Toolkit
+      <span>Oral Academic Presentation</span>
+    </h1>
+    <div class="subtitle">
+      <span>📋 Research Storytelling · Evidence Presentation · Academic Rhetoric · Interactive Argumentation · Delivery Foundations</span>
+      <div class="toolbar">
+        <button onclick="exportToPDF()" class="btn btn-export">📄 Export PDF</button>
+        <button onclick="saveRecord()" class="btn btn-record">💾 Save Record</button>
+        <button onclick="window.print()" class="btn">🖨️ Print</button>
+        <button id="resetReflectionsBtn" class="btn">🗑️ Clear Reflections</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="rubric">📊 Peer Review Rubric</button>
+      <button class="tab" data-tab="questions">❓ Reflective Questions</button>
+      <button class="tab" data-tab="interaction">🤝 Instructor Feedback</button>
+      <button class="tab" data-tab="reflection">📝 Post-Session Reflection</button>
+      <button class="tab" data-tab="records">📋 Saved Records</button>
+    </div>
+
+    <!-- ==================== Panel 1: Rubric ==================== -->
+    <div id="rubric" class="panel active">
+      <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">📌 Rapid Assessment Rubric (5 dimensions, 5 points each, total 25)</h2>
+      <p style="color: #2d4b5e; margin-bottom: 0.8rem;"><strong>Core principle:</strong> A research presentation is an <em>oral reconstruction</em> of your study — not a paper read aloud.</p>
+
+      <div class="score-input-group">
+        <label>📖 Research Storytelling:</label>
+        <select id="score-story"><option value="">--</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+        <label>📊 Evidence Presentation:</label>
+        <select id="score-evidence"><option value="">--</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+        <label>🗣️ Academic Rhetoric:</label>
+        <select id="score-rhetoric"><option value="">--</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+        <label>💬 Interactive Argumentation:</label>
+        <select id="score-interact"><option value="">--</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+        <label>🎯 Delivery Foundations:</label>
+        <select id="score-delivery"><option value="">--</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+        <label>Presenter:</label>
+        <input type="text" id="student-name" placeholder="Name" style="width:130px;">
+        <span id="total-score-display" style="font-weight:700;color:#4a6fa5;"></span>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="rubric-table">
+          <thead> <tr><th>Dimension</th><th>Excellent (5)</th><th>Proficient (4)</th><th>Developing (3)</th><th>Beginner (1-2)</th></tr> </thead>
+          <tbody>
+            <tr><td class="dimension">📖 Research Storytelling</td><td>Opens with a clear knowledge gap; complete causal chain from question to implication; closing echoes the opening</td><td>Clear research question; logical flow but lacks a compelling "hook"</td><td>Research question is vague; transitions feel mechanical; audience must work to grasp significance</td><td>No clear research question; structure is confusing; purpose of the study is unclear</td></tr>
+            <tr><td class="dimension">📊 Evidence Presentation</td><td>Key data visualized effectively; statistics translated into meaning; audience can interpret figures independently</td><td>Data presented clearly; some figures overly complex or under-explained</td><td>Data mostly in text or dense tables; figures and oral explanation are disconnected</td><td>Key data missing or incomprehensible; slides severely overloaded</td></tr>
+            <tr><td class="dimension">🗣️ Academic Rhetoric</td><td>Appropriate hedging conveys scholarly caution; emphasis signals innovation; transition markers guide audience thinking</td><td>Language is academically appropriate; occasional over-assertion or vagueness</td><td>Sounds like a paper being read aloud; lacks flexibility of spoken academic discourse</td><td>Overly colloquial or impenetrably dense; no awareness of academic register</td></tr>
+            <tr><td class="dimension">💬 Interactive Argumentation</td><td>Anticipates and pre-empts counterarguments; adjusts explanation in real time; Q&A demonstrates scholarly dialogue</td><td>Answers questions competently; limited pre-emptive回应 in the talk itself</td><td>Responds passively; becomes defensive or evasive when challenged</td><td>Unable to respond to basic questions; no meaningful interaction with audience</td></tr>
+            <tr><td class="dimension">🎯 Delivery Foundations</td><td>Eye contact evenly distributed; open, confident posture; vocal variety aligns with content emphasis</td><td>Eye contact with some audience members; upright posture; clear voice</td><td>Eyes frequently return to screen/notes; stiff posture; flat delivery</td><td>Almost no eye contact; back to audience; inaudible or mumbled speech</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <label><strong>📝 Quick Notes:</strong></label>
+      <textarea id="quick-notes" placeholder="Observations on strengths, areas for improvement..." rows="2"></textarea>
+    </div>
+
+    <!-- ==================== Panel 2: Reflective Questions ==================== -->
+    <div id="questions" class="panel">
+      <h2 style="font-size: 1.5rem;">🔍 Reflective Q&A Prompt Bank</h2>
+      <p style="color:#2d4b5e;">☑️ Check questions asked. <strong>Use codes (e.g., A1, C3) in notes below</strong> to record responses.</p>
+      <div class="grid-cards">
+        <div class="card">
+          <h3><span class="badge">A</span> 📖 Narrative Reflection</h3>
+          <ul class="question-list">
+            <li><input type="checkbox" class="q-checkbox" data-question="A1: If you had to retell this study in three sentences to a scholar in a different field, which three would you keep?"><span class="q-label">A1.</span> If you had to retell this study in three sentences to a scholar in a different field, which three would you keep?</li>
+            <li><input type="checkbox" class="q-checkbox" data-question="A2: Did your opening make the audience think 'I want to know the answer'? If not, what was missing?"><span class="q-label">A2.</span> Did your opening make the audience think "I want to know the answer"? If not, what was missing?</li>
+            <li><input type="checkbox" class="q-checkbox" data-question="A3: Did your conclusion echo the knowledge gap you established at the beginning?"><span class="q-label">A3.</span> Did your conclusion echo the knowledge gap you established at the beginning?</li>
+            <li><input type="checkbox" class="q-checkbox" data-question="A4: What is the single 'take-home message' — and did your structure lead inexorably to it?"><span class="q-label">A4.</span> What is the single "take-home message" — and did your structure lead inexorably to it?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="badge">B</span> 📊 Evidence Reflection</h3>
+          <ul class="question-list">
+            <li><input type="checkbox" class="q-checkbox" data-question="B1: If your audience could remember only one data result, which should it be? Did your presentation ensure they would?"><span class="q-label">B1.</span> If your audience could remember only one data result, which should it be? Did your presentation ensure they would?</li>
+            <li><input type="checkbox" class="q-checkbox" data-question="B2: Was there a slide you could have removed without losing meaning? Why was it there?"><span class="q-label">B2.</span> Was there a slide you could have removed without losing meaning? Why was it there?</li>
+            <li><input type="checkbox" class="q-checkbox" data-question="B3: When presenting figures, did you let the audience see the data first, or did you give the conclusion first? Which is more effective?"><span class="q-label">B3.</span> When presenting figures, did you let the audience see the data first, or did you give the conclusion first? Which is more effective?</li>
+            <li><input type="checkbox" class="q-checkbox" data-question="B4: Did you translate statistical results into their practical or theoretical meaning?"><span class="q-label">B4.</span> Did you translate statistical results into their practical or theoretical meaning?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="badge">C</span> 🗣️ Rhetoric Reflection</h3>
+          <ul class="question-list">
+            <li><input type="checkbox" class="q-checkbox" data-question="C1: How many times did you say 'I think' or 'maybe'? Were these expressing caution or undermining persuasiveness?"><span class="q-label">C1.</span> How many times did you say "I think" or "maybe"? Were these expressing caution or undermining persuasiveness?</li>
+            <li><input type="checkbox" class="q-checkbox" data-question="C2: When emphasizing your most important finding, did your voice, pace, or pause change noticeably?"><span class="q-label">C2.</span> When emphasizing your most important finding, did your voice, pace, or pause change noticeably?</li>
+            <li><input type="checkbox" class="q-checkbox" data-question="C3: If you read a transcript of your talk, does it sound like 'spoken language' or 'written text read aloud'?"><span class="q-label">C3.</span> If you read a transcript of your talk, does it sound like "spoken language" or "written text read aloud"?</li>
+            <li><input type="checkbox" class="q-checkbox" data-question="C4: Did you use signposting language ('The key question is...', 'This leads us to...') to guide the audience?"><span class="q-label">C4.</span> Did you use signposting language to guide the audience through your argument?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="badge">D</span> 💬 Interaction Reflection</h3>
+          <ul class="question-list">
+            <li><input type="checkbox" class="q-checkbox" data-question="D1: Did any question make you feel defensive? What does that feeling reveal — a limitation of the study or a gap in communication?"><span class="q-label">D1.</span> Did any question make you feel defensive? What does that reveal — a study limitation or a communication gap?</li>
+            <li><input type="checkbox" class="q-checkbox" data-question="D2: If you could redo the talk, where would you proactively insert a pre-emptive response to a likely challenge?"><span class="q-label">D2.</span> Where would you proactively insert a pre-emptive response to a likely challenge?</li>
+            <li><input type="checkbox" class="q-checkbox" data-question="D3: Did the audience's questions follow your line of reasoning or jump to unexpected directions? What does that imply?"><span class="q-label">D3.</span> Did the audience's questions follow your reasoning or jump to unexpected directions? What does that imply?</li>
+            <li><input type="checkbox" class="q-checkbox" data-question="D4: How did you handle a question you couldn't fully answer?"><span class="q-label">D4.</span> How did you handle a question you couldn't fully answer?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="badge">E</span> 🎯 Delivery Reflection</h3>
+          <ul class="question-list">
+            <li><input type="checkbox" class="q-checkbox" data-question="E1: If you watched a silent video of your presentation, would your body language say 'I believe in this research' or 'I'm not quite sure'?"><span class="q-label">E1.</span> Silent video of your talk: does your body language say "I believe in this research" or "I'm uncertain"?</li>
+            <li><input type="checkbox" class="q-checkbox" data-question="E2: Did your eyes spend more time on the screen or on the audience? What does that ratio suggest?"><span class="q-label">E2.</span> Did your eyes spend more time on the screen or on the audience? What does that ratio suggest?</li>
+            <li><input type="checkbox" class="q-checkbox" data-question="E3: Which rhetorical device (analogy, repetition, rhetorical question) was most effective in your talk?"><span class="q-label">E3.</span> Which rhetorical device (analogy, repetition, rhetorical question) was most effective?</li>
+            <li><input type="checkbox" class="q-checkbox" data-question="E4: Were there moments when your pace or volume shifted? Was that intentional?"><span class="q-label">E4.</span> Were there moments when your pace or volume shifted? Was that intentional?</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top: 1.5rem; background: #f5f8fb; border-radius: 1rem; padding: 1.2rem; border:1px solid #dde5ef;">
+        <h3 style="margin-bottom: 0.5rem;">📝 Q&A Observation Notes</h3>
+        <p style="font-size:0.85rem; color:#4a6275; margin-bottom:0.5rem;">
+          <strong>Pro tip:</strong> Use question codes (A1, C3, etc.) to record responses quickly.<br>
+          <em>Example: "A2: Strong opening with clinical case. B3: Showed data first — effective. D1: Defensive about sample size — acknowledge as limitation next time. E2: 70% screen, 30% audience."</em>
+        </p>
+        <textarea id="qa-notes" placeholder="Record key observations from the Q&A session using codes (A1, B3, etc.)..." rows="4"></textarea>
+      </div>
+    </div>
+
+    <!-- ==================== Panel 3: Instructor Feedback ==================== -->
+    <div id="interaction" class="panel">
+      <h2 style="font-size: 1.5rem;">🧭 Instructor Feedback Entry Points & Concrete Operations</h2>
+      <p style="color:#2d4b5e; margin-bottom:1rem;">☑️ Check strategies you applied. <strong>Each strategy targets a specific skill gap.</strong></p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 1rem;">
+        <div class="card">
+          <h3>📖 Narrative Structure</h3>
+          <p><span class="badge">The "One-Sentence Test"</span> Ask student: "Say your research question in one sentence." If it sounds like the paper title, it hasn't been translated into a narrative.</p>
+          <p><span class="badge">The Hook Check</span> Time the first 30 seconds. Does the audience know WHY this study matters?</p>
+          <div class="feedback-checklist">
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Narrative: One-Sentence Test applied"> Applied "One-Sentence Test"</label>
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Narrative: Hook Check (first 30 sec)"> Checked opening 30 seconds</label>
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Narrative: Closing-echo-opening check"> Checked if closing echoes opening</label>
+          </div>
+        </div>
+        <div class="card">
+          <h3>📊 Evidence Translation</h3>
+          <p><span class="badge">The "Look-Away" Drill</span> Randomly point to a data slide. Student must say its one-sentence conclusion without reading.</p>
+          <p><span class="badge">The "So What?" Check</span> After each result, ask "So what does this mean for your research question?"</p>
+          <div class="feedback-checklist">
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Evidence: Look-Away Drill"> Used "Look-Away" Drill</label>
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Evidence: So What Check"> Applied "So What?" Check</label>
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Evidence: Identified removable slide"> Identified one removable slide</label>
+          </div>
+        </div>
+        <div class="card">
+          <h3>🗣️ Academic Rhetoric</h3>
+          <p><span class="badge">Hedging Audit</span> Record a segment. Count "I think" / "maybe" / "kind of." Distinguish hedging from weakening.</p>
+          <p><span class="badge">Signposting Check</span> Did the student use transition phrases to guide audience reasoning?</p>
+          <div class="feedback-checklist">
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Rhetoric: Hedging Audit performed"> Performed Hedging Audit</label>
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Rhetoric: Signposting Check"> Checked signposting language</label>
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Rhetoric: Emphasis-vocal-match check"> Checked vocal emphasis on key points</label>
+          </div>
+        </div>
+        <div class="card">
+          <h3>💬 Interactive Argumentation</h3>
+          <p><span class="badge">Devil's Advocate</span> Before the real Q&A, assign one student to raise a counterargument. Practice converting challenge into dialogue.</p>
+          <p><span class="badge">"Bridge" Training</span> Teach the phrase: "That's an excellent question. Our data actually suggest..."</p>
+          <div class="feedback-checklist">
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Interaction: Devil's Advocate exercise"> Ran Devil's Advocate exercise</label>
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Interaction: Bridge phrase training"> Taught "Bridge" phrasing</label>
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Interaction: Pre-emption spot identified"> Identified spot for pre-emption</label>
+          </div>
+        </div>
+        <div class="card">
+          <h3>🎯 Delivery Foundations</h3>
+          <p><span class="badge">Three-Zone Eye Contact</span> Divide room into left/center/right. Student must shift gaze to each zone every 30 seconds.</p>
+          <p><span class="badge">Silent Video Review</span> Play recording with sound off. Discuss what body language communicates.</p>
+          <div class="feedback-checklist">
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Delivery: Three-Zone Eye Contact drill"> Used Three-Zone Eye Contact drill</label>
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Delivery: Silent Video Review"> Reviewed silent video</label>
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Delivery: Pace/volume mapping"> Mapped pace & volume to content</label>
+          </div>
+        </div>
+        <div class="card">
+          <h3>🔬 Overall Academic Rigor</h3>
+          <p><span class="badge">Limitations Acknowledgment</span> Did the student proactively address study limitations before Q&A?</p>
+          <p><span class="badge">Contribution Clarity</span> Can the audience distinguish what is novel from what is confirmatory?</p>
+          <div class="feedback-checklist">
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Rigor: Limitations proactively addressed"> Checked limitations acknowledgment</label>
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Rigor: Novelty vs. confirmation clarified"> Clarified novelty vs. confirmation</label>
+            <label><input type="checkbox" class="feedback-checkbox" data-strategy="Rigor: Future directions meaningful"> Checked future directions relevance</label>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 1.8rem; background: #f5f8fb; border-radius: 1rem; padding: 1.2rem; border:1px solid #dde5ef;">
+        <h3 style="margin-bottom: 0.5rem;">📋 Instructor Feedback Notes</h3>
+        <p style="font-size:0.85rem; color:#4a6275;">Structure: "I noticed your [specific behavior]... the impact was... next time try..."</p>
+        <textarea id="instructor-notes" placeholder="Record detailed observations and concrete suggestions..." rows="3"></textarea>
+      </div>
+    </div>
+
+    <!-- ==================== Panel 4: Post-Session Reflection ==================== -->
+    <div id="reflection" class="panel">
+      <h2 style="font-size: 1.5rem;">✍️ Post-Session Reflection</h2>
+      <p style="color:#2d4b5e; margin-bottom:0.5rem;">Each click of <strong>"Save Reflections"</strong> appends a new entry — ideal for tracking progress across multiple presentations.</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 0.5rem;">
+        <div class="reflection-box">
+          <h3>🧑‍🎓 Presenter Reflection</h3>
+          <label>1. What was the most surprising feedback you received about your research narrative?</label>
+          <textarea id="student1" placeholder="Write your reflections..."></textarea>
+          <label>2. If you could revise your presentation, what three changes would you make to how you presented your evidence?</label>
+          <textarea id="student2" placeholder="Change 1... Change 2... Change 3..."></textarea>
+          <label>3. What did you learn about the difference between "writing for readers" and "speaking for listeners"?</label>
+          <textarea id="student3" placeholder="e.g., I realized that spoken academic language needs more explicit signposting..."></textarea>
+        </div>
+        <div class="reflection-box teacher-reflection">
+          <h3>👩‍🏫 Instructor Reflection</h3>
+          <label>1. Which dimension (storytelling / evidence / rhetoric / interaction / delivery) needs the most instructional attention next session?</label>
+          <textarea id="teacher1" placeholder="e.g., Academic rhetoric — students consistently read from scripts..."></textarea>
+          <label>2. Did the peer review process improve the quality of Q&A discussions?</label>
+          <textarea id="teacher2" placeholder="Observed changes in question quality..."></textarea>
+          <label>3. What teaching strategy from today's session should be repeated or modified?</label>
+          <textarea id="teacher3" placeholder="e.g., The Devil's Advocate exercise worked well; extend time next session..."></textarea>
+        </div>
+      </div>
+      <div style="margin-top: 1rem; display: flex; gap: 1rem; align-items: center;">
+        <button id="saveReflectionsBtn" class="btn-primary">💾 Save Reflections (Append)</button>
+        <span style="font-size:0.8rem; color:#4a5c69;">Each click adds a new dated entry.</span>
+      </div>
+      <div style="margin-top: 1.5rem;">
+        <h3>📋 Saved Reflection Entries</h3>
+        <div id="reflection-records" style="max-height:300px;overflow-y:auto;background:#f9fbfd;border-radius:0.8rem;padding:1rem;border:1px solid #dde5ef;">
+          <p style="color:#8a9aa8;">No reflections saved yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== Panel 5: Saved Records ==================== -->
+    <div id="records" class="panel">
+      <h2 style="font-size: 1.5rem;">📋 Saved Assessment Records</h2>
+      <p style="color:#2d4b5e; margin-bottom:1rem;">Includes rubric scores, checked questions, applied feedback strategies, and observation notes.</p>
+      <div style="overflow-x: auto;">
+        <table class="records-table" id="records-table">
+          <thead>
+            <tr>
+              <th>Date/Time</th><th>Presenter</th><th>Story</th><th>Evidence</th><th>Rhetoric</th><th>Interact</th><th>Delivery</th><th>Total</th><th>Questions Asked</th><th>Strategies Used</th><th>Notes</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody">
+            <tr><td colspan="12" style="text-align:center;color:#8a9aa8;">No records saved yet. Use "Save Record" on the Rubric tab.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:1rem; display:flex; gap:1rem; flex-wrap:wrap;">
+        <button onclick="exportRecordsToCSV()" class="btn btn-primary">📥 Export All Records (CSV)</button>
+        <button onclick="clearAllRecords()" class="btn">🗑️ Clear All Records</button>
+      </div>
+    </div>
+
+    <hr>
+    <div class="footer-note">
+      📍 Research Presentation Evaluation Framework · Academic English Classroom | Research Storytelling · Evidence Presentation · Academic Rhetoric · Interactive Argumentation · Delivery Foundations
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const tabs = document.querySelectorAll('.tab');
+      const panels = document.querySelectorAll('.panel');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.getAttribute('data-tab');
+          tabs.forEach(t => t.classList.remove('active'));
+          panels.forEach(p => p.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById(targetId).classList.add('active');
+        });
+      });
+
+      const scoreSelects = ['score-story', 'score-evidence', 'score-rhetoric', 'score-interact', 'score-delivery'];
+      const totalDisplay = document.getElementById('total-score-display');
+
+      function updateTotal() {
+        let total = 0;
+        let count = 0;
+        scoreSelects.forEach(id => {
+          const val = parseInt(document.getElementById(id).value);
+          if (!isNaN(val)) { total += val;
+            count++; }
+        });
+        if (count > 0) {
+          totalDisplay.textContent = `Total: ${total} / 25 (${count}/5 dimensions scored)`;
+        } else {
+          totalDisplay.textContent = '';
+        }
+      }
+      scoreSelects.forEach(id => {
+        document.getElementById(id).addEventListener('change', updateTotal);
+      });
+
+      function showNotification(message, duration = 2500) {
+        const notif = document.getElementById('notification');
+        notif.textContent = message;
+        notif.style.display = 'block';
+        setTimeout(() => { notif.style.display = 'none'; }, duration);
+      }
+
+      function getCheckedQuestions() {
+        const checkboxes = document.querySelectorAll('.q-checkbox:checked');
+        return Array.from(checkboxes).map(cb => cb.getAttribute('data-question'));
+      }
+
+      function getCheckedFeedbackStrategies() {
+        const checkboxes = document.querySelectorAll('.feedback-checkbox:checked');
+        return Array.from(checkboxes).map(cb => cb.getAttribute('data-strategy'));
+      }
+
+      function saveRecord() {
+        const studentName = document.getElementById('student-name').value.trim() || 'Unnamed';
+        const scores = {};
+        scoreSelects.forEach(id => {
+          scores[id] = document.getElementById(id).value || '-';
+        });
+        const total = totalDisplay.textContent.replace('Total: ', '').split(' ')[0] || '-';
+        const quickNotes = document.getElementById('quick-notes').value.trim();
+        const instructorNotes = document.getElementById('instructor-notes').value.trim();
+        const qaNotes = document.getElementById('qa-notes').value.trim();
+        const checkedQuestions = getCheckedQuestions();
+        const checkedStrategies = getCheckedFeedbackStrategies();
+        const allNotes = [
+          quickNotes,
+          instructorNotes ? `[Instructor: ${instructorNotes}]` : '',
+          qaNotes ? `[Q&A: ${qaNotes}]` : ''
+        ].filter(Boolean).join(' | ');
+        const record = {
+          datetime: new Date().toLocaleString(),
+          student: studentName,
+          story: scores['score-story'],
+          evidence: scores['score-evidence'],
+          rhetoric: scores['score-rhetoric'],
+          interact: scores['score-interact'],
+          delivery: scores['score-delivery'],
+          total: total,
+          questions: checkedQuestions.join('; ') || '-',
+          strategies: checkedStrategies.join('; ') || '-',
+          notes: allNotes
+        };
+        let records = JSON.parse(localStorage.getItem('research_pres_records') || '[]');
+        records.push(record);
+        localStorage.setItem('research_pres_records', JSON.stringify(records));
+        showNotification('✅ Assessment record saved!');
+        renderRecordsTable();
+        scoreSelects.forEach(id => document.getElementById(id).value = '');
+        document.getElementById('student-name').value = '';
+        document.getElementById('quick-notes').value = '';
+        document.getElementById('instructor-notes').value = '';
+        document.getElementById('qa-notes').value = '';
+        totalDisplay.textContent = '';
+        document.querySelectorAll('.q-checkbox:checked, .feedback-checkbox:checked').forEach(cb => cb.checked = false);
+      }
+
+      function renderRecordsTable() {
+        const records = JSON.parse(localStorage.getItem('research_pres_records') || '[]');
+        const tbody = document.getElementById('records-tbody');
+        if (records.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;color:#8a9aa8;">No records saved yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = records.map((r, index) => `
+        <tr>
+          <td>${r.datetime}</td><td><strong>${r.student}</strong></td>
+          <td>${r.story}</td><td>${r.evidence}</td><td>${r.rhetoric}</td><td>${r.interact}</td><td>${r.delivery}</td>
+          <td><strong>${r.total}</strong></td>
+          <td title="${r.questions || ''}">${(r.questions || '-').length > 25 ? (r.questions || '-').substring(0,25)+'...' : (r.questions || '-')}</td>
+          <td title="${r.strategies || ''}">${(r.strategies || '-').length > 25 ? (r.strategies || '-').substring(0,25)+'...' : (r.strategies || '-')}</td>
+          <td title="${r.notes || ''}">${(r.notes || '-').length > 20 ? (r.notes || '-').substring(0,20)+'...' : (r.notes || '-')}</td>
+          <td><button onclick="deleteRecord(${index})" style="padding:0.2rem 0.5rem;font-size:0.7rem;">🗑️</button></td>
+        </tr>
+      `).reverse().join('');
+      }
+
+      window.deleteRecord = function(index) {
+        let records = JSON.parse(localStorage.getItem('research_pres_records') || '[]');
+        records.reverse().splice(index, 1);
+        records.reverse();
+        localStorage.setItem('research_pres_records', JSON.stringify(records));
+        renderRecordsTable();
+        showNotification('Record deleted.');
+      };
+
+      window.clearAllRecords = function() {
+        if (confirm('Delete all saved assessment records? This cannot be undone.')) {
+          localStorage.removeItem('research_pres_records');
+          renderRecordsTable();
+          showNotification('All records cleared.');
+        }
+      };
+
+      window.exportRecordsToCSV = function() {
+        const records = JSON.parse(localStorage.getItem('research_pres_records') || '[]');
+        if (records.length === 0) {
+          showNotification('No records to export.');
+          return;
+        }
+        const headers = ['DateTime', 'Presenter', 'Storytelling', 'Evidence', 'Rhetoric', 'Interaction',
+          'Delivery', 'Total', 'Questions Asked', 'Strategies Used', 'Notes'
+        ];
+        const csvContent = [headers.join(',')];
+        records.forEach(r => {
+          csvContent.push([
+            `"${r.datetime}"`, `"${r.student}"`, r.story, r.evidence, r.rhetoric, r.interact, r.delivery,
+            r.total,
+            `"${(r.questions || '').replace(/"/g, '""')}"`,
+            `"${(r.strategies || '').replace(/"/g, '""')}"`,
+            `"${(r.notes || '').replace(/"/g, '""')}"`
+          ].join(','));
+        });
+        const blob = new Blob([csvContent.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `research-presentation-records-${new Date().toISOString().slice(0,10)}.csv`;
+        link.click();
+        URL.revokeObjectURL(url);
+        showNotification('📥 CSV exported!');
+      };
+
+      window.exportToPDF = function() {
+        const element = document.getElementById('main-content');
+        const opt = {
+          margin: [0.5, 0.5, 0.5, 0.5],
+          filename: `research-presentation-review-${new Date().toISOString().slice(0,10)}.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: 'in', format: 'a3', orientation: 'landscape' },
+          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        };
+        html2pdf().set(opt).from(element).save().then(() => {
+          showNotification('📄 PDF exported!');
+        });
+      };
+
+      function saveReflectionsAppend() {
+        const studentData = {
+          q1: document.getElementById('student1').value.trim(),
+          q2: document.getElementById('student2').value.trim(),
+          q3: document.getElementById('student3').value.trim()
+        };
+        const teacherData = {
+          q1: document.getElementById('teacher1').value.trim(),
+          q2: document.getElementById('teacher2').value.trim(),
+          q3: document.getElementById('teacher3').value.trim()
+        };
+        if (!studentData.q1 && !studentData.q2 && !studentData.q3 && !teacherData.q1 && !teacherData.q2 && !
+          teacherData.q3) {
+          showNotification('⚠️ Please write something before saving.');
+          return;
+        }
+        const entry = {
+          datetime: new Date().toLocaleString(),
+          student: studentData,
+          teacher: teacherData
+        };
+        let reflections = JSON.parse(localStorage.getItem('research_pres_reflections') || '[]');
+        reflections.push(entry);
+        localStorage.setItem('research_pres_reflections', JSON.stringify(reflections));
+        showNotification('✅ Reflection entry added!');
+        renderReflectionRecords();
+        ['student1', 'student2', 'student3', 'teacher1', 'teacher2', 'teacher3'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
+      }
+
+      function renderReflectionRecords() {
+        const reflections = JSON.parse(localStorage.getItem('research_pres_reflections') || '[]');
+        const container = document.getElementById('reflection-records');
+        if (reflections.length === 0) {
+          container.innerHTML = '<p style="color:#8a9aa8;">No reflections saved yet.</p>';
+          return;
+        }
+        container.innerHTML = reflections.map((r, i) => `
+        <div style="border-bottom:1px solid #dde5ef;padding:0.8rem 0;">
+          <strong>📅 ${r.datetime}</strong>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:0.3rem;">
+            <div><em>Presenter:</em><br>${r.student.q1 || '-'}<br>${r.student.q2 || '-'}<br>${r.student.q3 || '-'}</div>
+            <div><em>Instructor:</em><br>${r.teacher.q1 || '-'}<br>${r.teacher.q2 || '-'}<br>${r.teacher.q3 || '-'}</div>
+          </div>
+          <button onclick="deleteReflection(${i})" style="margin-top:0.3rem;padding:0.2rem 0.5rem;font-size:0.7rem;">🗑️ Delete</button>
+        </div>
+      `).reverse().join('');
+      }
+
+      window.deleteReflection = function(index) {
+        let reflections = JSON.parse(localStorage.getItem('research_pres_reflections') || '[]');
+        reflections.reverse().splice(index, 1);
+        reflections.reverse();
+        localStorage.setItem('research_pres_reflections', JSON.stringify(reflections));
+        renderReflectionRecords();
+        showNotification('Reflection entry deleted.');
+      };
+
+      function clearReflections() {
+        if (confirm('Clear all reflection entries?')) {
+          ['student1', 'student2', 'student3', 'teacher1', 'teacher2', 'teacher3'].forEach(id => {
+            document.getElementById(id).value = '';
+          });
+          localStorage.removeItem('research_pres_reflections');
+          renderReflectionRecords();
+          showNotification('Reflections cleared.');
+        }
+      }
+
+      document.getElementById('saveReflectionsBtn')?.addEventListener('click', saveReflectionsAppend);
+      document.getElementById('resetReflectionsBtn')?.addEventListener('click', clearReflections);
+
+      window.addEventListener('DOMContentLoaded', () => {
+        renderRecordsTable();
+        renderReflectionRecords();
+      });
+
+      window.saveRecord = saveRecord;
+    })();
+  </script>
+</body>
+</html>
